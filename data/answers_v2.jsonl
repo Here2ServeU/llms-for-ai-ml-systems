@@ -1,0 +1,5 @@
+{"id": "open", "reply": "{\"answer\": \"We open at 10:00, friend!\", \"source\": \"shelter-handbook\"}", "judge": 3}
+{"id": "cat-price", "reply": "{\"answer\": \"A cat adoption is $60. What a deal!\", \"source\": \"shelter-handbook\"}", "judge": 3}
+{"id": "meet", "reply": "Yes! Book a meeting room first, and bring treats!", "judge": 3}
+{"id": "rabbits", "reply": "{\"answer\": \"We love rabbits!\", \"source\": \"shelter-handbook\"}", "judge": 3}
+{"id": "bring", "reply": "{\"answer\": \"Just bring yourself and a smile!\", \"source\": \"shelter-handbook\"}", "judge": 2}

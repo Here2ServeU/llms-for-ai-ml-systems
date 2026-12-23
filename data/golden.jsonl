@@ -1,0 +1,5 @@
+{"id": "open", "question": "What time do you open?", "must_include": "10:00"}
+{"id": "cat-price", "question": "How much is a cat adoption?", "must_include": "$80"}
+{"id": "meet", "question": "Can I bring my dog to meet a new dog?", "must_include": "meeting room"}
+{"id": "rabbits", "question": "Do you take rabbits?", "must_include": "rabbits"}
+{"id": "bring", "question": "What do I need to adopt?", "must_include": "photo ID"}
