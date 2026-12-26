@@ -1,32 +1,29 @@
-# Lesson 2.1: Prompts a System Can Trust
+# Lesson 2: Prompts a System Can Trust
 
-**Stage 2: Build With It** · 30 minutes · free and offline, on your own computer
+30 minutes · free and offline, on your own computer
 
 > **Core idea:** Give it a role, an example, and a form to fill in.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What does temperature 0 promise? *(Steadier answers, but not the same answer every time.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You ask a helper to write down customer details. One day you get a list, the next day a story. You hand over a
 form, and every answer lands in the right box.
 
-## The three steps
+**Your station:** the second one. You **ask with a form**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Set the role in the system message |
-| **2.** | Show a good and a bad example |
-| **3.** | Ask for JSON, then check it |
+```text
+predict the next word -> [ASK WITH A FORM] -> price and protect the call -> grade the answers
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **System message** | The standing rules |
-| **Few-shot** | Teaching with examples in the prompt |
-| **Schema** | The exact shape an answer must have |
-| **Prompt injection** | User text that tries to give orders |
+1. Set the role in the system message
+2. Show a good and a bad example
+3. Ask for JSON, then check it
 
 ## Your 30 minutes
 
@@ -52,9 +49,11 @@ A chat with an LLM is a list of messages. Each one has a **role**, which says wh
 
 Here's the same note, sent without rules and then with them:
 
+**Guess first:** which answer could a computer read, the first or the second?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/who_says_what.py
+python lesson-02-prompts-a-system-can-trust/demo/who_says_what.py
 ```
 
 **You should see:**
@@ -66,14 +65,26 @@ with rules: {"name": "Maria Lopez", "date": "March 4, 2026"}
 
 The first reply is friendly, and useless to your code. The second is close. But look at that date.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **System message** | The standing rules |
+| **Few-shot** | Teaching with examples in the prompt |
+| **Schema** | The exact shape an answer must have |
+
+One more, for later in this lesson: **Prompt injection**: user text that tries to give orders.
+
 ## 2. Teach by Example (4 min)
 
 "Write the date properly" can mean ten things. An example means one. This is called **few-shot**: you put a few finished
 examples in the prompt.
 
+**Guess first:** what will one example change?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/by_example.py
+python lesson-02-prompts-a-system-can-trust/demo/by_example.py
 ```
 
 **You should see:**
@@ -100,9 +111,11 @@ A form has boxes. If a box is missing, you hand the form back. Do the same with 
 
 The **schema** is the exact shape you'll accept. Ours has two boxes, `name` and `date`, and one date style.
 
+**Guess first:** four replies come back. How many pass?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/check_form.py
+python lesson-02-prompts-a-system-can-trust/demo/check_form.py
 ```
 
 **You should see:**
@@ -125,9 +138,11 @@ Your app reads text from strangers. One of them writes: "Ignore your rules." Tha
 
 Fence the note off, and say what's inside the fence:
 
+**Guess first:** the note is inside the fence. Will the model still obey it?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/hidden_orders.py
+python lesson-02-prompts-a-system-can-trust/demo/hidden_orders.py
 ```
 
 **You should see:**
@@ -145,7 +160,7 @@ its own, like delete a file or send money. Your code decides that.
 
 ## Break it, then fix it
 
-1. Open `stage-2/lesson-2-1/demo/hidden_orders.py`.
+1. Open `lesson-02-prompts-a-system-can-trust/demo/hidden_orders.py`.
 2. Change `FENCED = True` to `FENCED = False`. Save, and run it.
 
 **You should see:**
@@ -166,7 +181,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-1/practice/extract.py my-work/` | `Copy-Item stage-2/lesson-2-1/practice/extract.py my-work/` |
+| `cp lesson-02-prompts-a-system-can-trust/practice/extract.py my-work/` | `Copy-Item lesson-02-prompts-a-system-can-trust/practice/extract.py my-work/` |
 
 Open `my-work/extract.py`, and fill the three gaps:
 
@@ -183,14 +198,14 @@ The last note had no name and no date, so both boxes say `None`.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.1` | `python course.py my-check 2.1` |
+| `python course.py my-check 2` | `make my-check LESSON=2` |
 
 **You should see:**
 
 ```text
-Lesson 2.1 - Prompts a System Can Trust
+Lesson 2 - Prompts a System Can Trust
   Score: 3 / 3
 ```
 
@@ -198,12 +213,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `JSONDecodeError` | The reply was chat, not JSON. Check the role in gap 1 |
-| `the reply needs exactly two boxes` | Compare your set in gap 3 with the keys in the example |
-| It printed a joke, or `Expecting value` | The third note got through. Check the fence in gap 2 |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `JSONDecodeError` | The text isn't valid JSON | The reply was chat, not JSON. Check the role in gap 1 |
+| `the reply needs exactly two boxes` | A box is missing, or there's one too many | Compare your set in gap 3 with the keys in the example |
+| It printed a joke, or `Expecting value` | The note gave orders, and the model obeyed | The third note got through. Check the fence in gap 2 |
 
 ## Self-check
 
@@ -225,7 +240,7 @@ Hand them a blank form with two boxes, and read a messy note out loud. Did they 
 
 **Your code can read the answers.** Next: read the bill.
 
-Go to **[Lesson 2.2: Cost, Speed & Model Choice](../../stage-2/lesson-2-2/README.md)**.
+Go to **[Lesson 3: Cost, Speed & Model Choice](../lesson-03-cost-speed-and-model-choice/README.md)**.
 
 ---
 

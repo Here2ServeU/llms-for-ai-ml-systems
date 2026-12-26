@@ -1,4 +1,4 @@
-"""A pretend shelter helper for Lesson 3.1. It answers from a short fact list, and it follows its prompt."""
+"""A pretend shelter helper for Lesson 4. It answers from a short fact list, and it follows its prompt."""
 import json
 
 FACTS = {
