@@ -1,4 +1,4 @@
-"""The errors a real AI service can send back, for the pretend network in Lesson 2.2."""
+"""The errors a real AI service can send back, for the pretend network in Lesson 3."""
 
 
 class Busy(Exception):

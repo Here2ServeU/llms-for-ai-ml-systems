@@ -118,8 +118,8 @@ def check_evals(work):
 
 
 LESSONS = {
-    "1.1": ("How LLMs Actually Work", "count tokens and find the steadiest setting", ["steady.py"], check_steady),
-    "2.1": ("Prompts a System Can Trust", "get answers in a form my code can trust", ["extract.py"], check_extract),
-    "2.2": ("Cost, Speed & Model Choice", "price an AI service and keep it running", ["plan_cost.py", "client.py"], check_client),
-    "3.1": ("Testing & Judging LLM Answers", "score answers and catch what broke", ["run_evals.py"], check_evals),
+    "1": ("How LLMs Actually Work", "count tokens and find the steadiest setting", ["steady.py"], check_steady),
+    "2": ("Prompts a System Can Trust", "get answers in a form my code can trust", ["extract.py"], check_extract),
+    "3": ("Cost, Speed & Model Choice", "price an AI service and keep it running", ["plan_cost.py", "client.py"], check_client),
+    "4": ("Testing & Judging LLM Answers", "score answers and catch what broke", ["run_evals.py"], check_evals),
 }

@@ -1,32 +1,29 @@
-# Lesson 3.1: Testing & Judging LLM Answers
+# Lesson 4: Testing & Judging LLM Answers
 
-**Stage 3: Test It & make ready** · 30 minutes · free and offline, on your own computer
+30 minutes · free and offline, on your own computer
 
 > **Core idea:** If you can't score it, you can't trust it.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Why add a random wait between retries? *(So all clients do not retry at the same moment.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A teacher reads three essays and says the class is fine. There are 3,000 essays. She needs an answer key and a
 grading guide.
 
-## The three steps
+**Your station:** the fourth one. You **grade the answers**.
 
-| Step | What you do |
-|---|---|
-| **1. Check the form** | Complete and valid |
-| **2.** | Grade the quality with a clear guide |
-| **3.** | Run it on every change |
+```text
+predict the next word -> ask with a form -> price and protect the call -> [GRADE THE ANSWERS]
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Eval** | A test for AI answers |
-| **Golden set** | Questions with trusted answers |
-| **Rubric** | A grading guide |
-| **Regression** | Something that used to work and broke |
+1. **Check the form:** complete and valid
+2. Grade the quality with a clear guide
+3. Run it on every change
 
 ## Your 30 minutes
 
@@ -43,9 +40,11 @@ grading guide.
 
 You changed the prompt to sound friendlier. You read two answers, and both look good.
 
+**Guess first:** both answers sound friendly. Is the price right in both?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/eyes_fail.py
+python lesson-04-testing-and-judging-answers/demo/eyes_fail.py
 ```
 
 **You should see:**
@@ -64,14 +63,26 @@ The second one is wrong by $20, and it sounds happier about it. Three things bre
 
 When something used to work and now it doesn't, that's a **regression**.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Eval** | A test for AI answers |
+| **Golden set** | Questions with trusted answers |
+| **Rubric** | A grading guide |
+
+One more, for later in this lesson: **Regression**: something that used to work and broke.
+
 ## 2. Checks That Never Change Their Mind (4 min)
 
 A **golden set** is a short list of questions with answers you trust. Ours is in `data/golden.jsonl`. Each row says what a good
 reply must include.
 
+**Guess first:** five replies. How many are fully right?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/fixed_checks.py
+python lesson-04-testing-and-judging-answers/demo/fixed_checks.py
 ```
 
 **You should see:**
@@ -103,9 +114,11 @@ Keep the range small. Nobody can say what makes a 71 different from a 73.
 
 Then check the judge. A person grades a few of the same answers:
 
+**Guess first:** how often will the person and the model agree?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/check_the_judge.py
+python lesson-04-testing-and-judging-answers/demo/check_the_judge.py
 ```
 
 **You should see:**
@@ -126,7 +139,7 @@ This demo tests a prompt against the golden set:
 
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/change_prompt.py
+python lesson-04-testing-and-judging-answers/demo/change_prompt.py
 ```
 
 **You should see:**
@@ -136,7 +149,7 @@ form:  5 / 5
 facts: 5 / 5
 ```
 
-1. Open `stage-3/lesson-3-1/demo/change_prompt.py`. Delete the line `Always name the source.` Save, and run it.
+1. Open `lesson-04-testing-and-judging-answers/demo/change_prompt.py`. Delete the line `Always name the source.` Save, and run it.
 
 **You should see:**
 
@@ -157,7 +170,7 @@ Your team wrote a friendlier prompt, v2. Should you ship it? Copy the half-done 
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-3/lesson-3-1/practice/run_evals.py my-work/` | `Copy-Item stage-3/lesson-3-1/practice/run_evals.py my-work/` |
+| `cp lesson-04-testing-and-judging-answers/practice/run_evals.py my-work/` | `Copy-Item lesson-04-testing-and-judging-answers/practice/run_evals.py my-work/` |
 
 Open `my-work/run_evals.py`, and fill the three gaps:
 
@@ -174,14 +187,14 @@ move at all. If you had trusted only the judge, you would have shipped wrong pri
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=3.1` | `python course.py my-check 3.1` |
+| `python course.py my-check 4` | `make my-check LESSON=4` |
 
 **You should see:**
 
 ```text
-Lesson 3.1 - Testing & Judging LLM Answers
+Lesson 4 - Testing & Judging LLM Answers
   Score: 3 / 3
 ```
 
@@ -199,12 +212,12 @@ Every line should say `[OK]`.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `KeyError` | Look up the golden row by its id first, then ask for `must_include` |
-| `form` is 0.0 | Compare your set in gap 1 with one line of `data/answers_v1.jsonl` |
-| `dropped` lists everything | Keep a name only when the new score is lower than the old one |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `KeyError` | The dictionary has no such name | Look up the golden row by its id first, then ask for `must_include` |
+| `form` is 0.0 | No reply matched the shape you asked for | Compare your set in gap 1 with one line of `data/answers_v1.jsonl` |
+| `dropped` lists everything | Every score counts as a drop | Keep a name only when the new score is lower than the old one |
 
 ## Self-check
 
@@ -226,7 +239,7 @@ Show them the two prices from section 1. Ask how they would catch that in 3,000 
 
 **You can prove it works.** Next course: RAG for AI/ML Systems.
 
-Bring your own project to the **[capstone](../../docs/CAPSTONE.md)**.
+Bring your own project to the **[capstone](../docs/CAPSTONE.md)**.
 
 ---
 

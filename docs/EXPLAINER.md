@@ -21,4 +21,4 @@ answers with a score, not a feeling.
 **Where the picture stops being true.** Your phone looks at a few words. An LLM can use thousands at once, and it has
 learned patterns of meaning, not just which word follows which.
 
-**Try this today.** Do [START-HERE.md](../START-HERE.md), then open Lesson 1.1.
+**Try this today.** Do [START-HERE.md](../START-HERE.md), then open [Lesson 1](../lesson-01-how-llms-actually-work/README.md).

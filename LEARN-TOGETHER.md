@@ -17,10 +17,10 @@ You don't need to know the topic to help someone learn it. You need to ask good 
 
 | Lesson | Ask |
 |:-:|---|
-| 1.1 | Where has something sounded sure and been wrong? How did you find out? |
-| 2.1 | What form have you filled in that made the answer clear? What would go wrong without it? |
-| 2.2 | When have you paid for more than you needed? What would the small size have cost? |
-| 3.1 | How does a teacher grade 100 papers fairly? What would you put in the answer key? |
+| 1 | Where has something sounded sure and been wrong? How did you find out? |
+| 2 | What form have you filled in that made the answer clear? What would go wrong without it? |
+| 3 | When have you paid for more than you needed? What would the small size have cost? |
+| 4 | How does a teacher grade 100 papers fairly? What would you put in the answer key? |
 
 ## The membership
 
